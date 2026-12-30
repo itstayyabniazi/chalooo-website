@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist Variable", "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, Cambria, "Times New Roman", serif;
+
+  --color-canvas: #f8f9f6;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f0f3ee;
+  --color-border: #e1e7df;
+  --color-border-strong: #cdd6cb;
+
+  --color-forest-950: #091712;
+  --color-forest-900: #0c221b;
+  --color-forest-800: #0f3d2e;
+  --color-forest-700: #14533f;
+  --color-forest-600: #1a6d52;
+  --color-forest-500: #228a68;
+
+  --color-mint-50: #f1f8f4;
+  --color-mint-100: #dff0e6;
+  --color-mint-200: #c3e3d1;
+  --color-mint-300: #93d0b0;
+  --color-mint-400: #5bbd8c;
+  --color-mint-accent: #4ade80;
+
+  --color-charcoal: #0c1411;
+  --color-charcoal-surface: #121f1a;
+  --color-charcoal-elevated: #172721;
+  --color-charcoal-border: rgba(255, 255, 255, 0.09);
+
+  --color-ink: #111816;
+  --color-ink-muted: #4a5752;
+  --color-ink-subtle: #66756f;
+
+  --color-warn-bg: #fff5ee;
+  --color-warn-border: #f4d2bc;
+  --color-warn-ink: #b54708;
+
+  --shadow-soft: 0 1px 2px rgba(12, 34, 27, 0.04), 0 8px 24px -12px rgba(12, 34, 27, 0.08);
+  --shadow-card: 0 1px 3px rgba(12, 34, 27, 0.05), 0 20px 48px -20px rgba(12, 34, 27, 0.14);
+  --shadow-device: 0 32px 64px -24px rgba(9, 23, 18, 0.28), 0 4px 16px rgba(9, 23, 18, 0.08);
+}
+
+:root {
+  --ease-chalooo: cubic-bezier(0.32, 0.72, 0, 1);
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background-color: #c3e3d1;
+    color: #0c221b;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .section-shell {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1200px;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .section-shell {
+      padding-inline: 2rem;
+    }
+  }
+
+  .surface-hairline {
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .surface-dark-hairline {
+    border: 1px solid var(--color-charcoal-border);
+  }
+
+  /* Soft atmospheric light sheen for hero — no grid lines or noisy blobs */
+  .hero-atmosphere {
+    background:
+      radial-gradient(65% 50% at 50% 0%, rgba(195, 227, 209, 0.45) 0%, rgba(248, 249, 246, 0) 70%),
+      radial-gradient(35% 35% at 85% 22%, rgba(20, 83, 63, 0.06) 0%, rgba(248, 249, 246, 0) 100%),
+      var(--color-canvas);
+  }
+
+  /* Dark band subtle radial glow */
+  .dark-atmosphere {
+    background:
+      radial-gradient(55% 45% at 80% 10%, rgba(34, 138, 104, 0.2) 0%, rgba(12, 20, 17, 0) 70%),
+      radial-gradient(45% 40% at 15% 85%, rgba(20, 83, 63, 0.22) 0%, rgba(12, 20, 17, 0) 75%),
+      var(--color-charcoal);
+  }
+
+  .font-display-serif {
+    font-family: var(--font-serif);
+    font-weight: 400;
+  }
+
+  .pressable {
+    transition: transform 160ms var(--ease-chalooo), background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .pressable:active {
+    transform: scale(0.98);
+  }
+
+  /* Subtle dashed scrollbars hidden for horizontal pill bars */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Smooth focus rings for keyboard navigation */
+:focus-visible {
+  outline: 2px solid #14533f;
+  outline-offset: 2px;
+}
+
+.dark-section :focus-visible {
+  outline-color: #4ade80;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
